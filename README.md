@@ -21,7 +21,7 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory birdsboro-website-produ
 ```
 
 Open http://127.0.0.1:8765/. Tests mock form requests and do not send email.
-GitHub Actions and Netlify run the same checks before publication.
+GitHub Actions runs the same checks. Run them locally before a manual Netlify upload; the Netlify build configuration also runs them if continuous deployment is enabled later.
 
 ## Form delivery
 
@@ -36,7 +36,8 @@ The notification recipient is configured in Formspree, not in the HTML. The
 requested recipient is `rita@birdsborocemetery.com`, replacing
 `ajgiannone@gmail.com`. A source deployment alone does **not** change delivery.
 
-In the existing Formspree account, link and verify Rita's address if necessary,
+Rita's address was added on December 2, 2026 and is awaiting inbox verification.
+After it is verified,
 then update the Email action in each form's Workflow (or Target Email in legacy
 settings). Check for additional routing rules so the old recipient is not kept
 by another action. Keep the existing form endpoints and submission history.
@@ -49,17 +50,28 @@ notification routing.
 
 ## Deployment
 
-Use the existing Netlify project for `birdsborocemetery.com`; do not create a new
-project. After authentication, confirm the project and its repository connection.
-Preview first, using the project ID copied from its settings:
+The existing Netlify project is `birdsboro-cemetery`, owned by team `18N`.
+Project ID: `e610b760-b53f-4b81-a0b4-159ba211e6eb`.
+Dashboard: https://app.netlify.com/projects/birdsboro-cemetery/
+
+As verified on December 2, 2026, this project uses manual Netlify Drop deployments.
+GitHub is the source repository; merging a change does not automatically publish
+it. Keep the repository and the published files synchronized.
+
+Run `npm test`, then upload the contents of `birdsboro-website-production/` as a
+ZIP through the existing project's deploy dropzone. `index.html` must be at the
+ZIP root. Include `_headers`, the manifest, sitemap, robots.txt, logo, and all four
+PDFs. Exclude developer documentation, tests, Git metadata, and `node_modules`.
+Confirm the published site matches the release and the response headers apply.
+
+For an authenticated CLI, the equivalent command is:
 
 ```sh
-npx netlify-cli deploy --site <existing-project-id>
+npx netlify-cli deploy --site e610b760-b53f-4b81-a0b4-159ba211e6eb
 ```
 
-Check the preview, then publish the reviewed version with `--prod`. If the project
-is connected to GitHub, merge only after confirming its production branch and
-publish directory. Never upload the workspace parent directory or `node_modules`.
+That creates a draft; add `--prod` after review to publish. Do not create a new
+Netlify project or upload the workspace parent directory.
 
 ## Content follow-up
 

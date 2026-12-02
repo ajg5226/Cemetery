@@ -58,6 +58,11 @@ As verified on December 2, 2026, this project uses manual Netlify Drop deploymen
 GitHub is the source repository; merging a change does not automatically publish
 it. Keep the repository and the published files synchronized.
 
+The QA release was published on December 2, 2026 at 1:10 PM Eastern.
+Deploy: https://app.netlify.com/projects/birdsboro-cemetery/deploys/6b105ef714cea3a0d43a85a0
+The live HTML and eight supporting assets were verified byte-for-byte against the
+release; all three response headers were confirmed active.
+
 Run `npm test`, then upload the contents of `birdsboro-website-production/` as a
 ZIP through the existing project's deploy dropzone. `index.html` must be at the
 ZIP root. Include `_headers`, the manifest, sitemap, robots.txt, logo, and all four

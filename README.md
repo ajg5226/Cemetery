@@ -45,21 +45,26 @@ The contact form uses Formspree, independently of Netlify hosting:
 
 | Form | Endpoint |
 | --- | --- |
-| Contact message | `https://formspree.io/f/mvgjozzb` |
+| Contact message (active) | `https://formspree.io/f/mvgjozzb` |
+| Resource request (legacy only) | `https://formspree.io/f/mdkroayp` |
 
 Guides now open directly as HTML or PDF, without requiring personal information.
 The former resource-request endpoint `https://formspree.io/f/mdkroayp` is retained
 in Formspree for its submission history but is no longer used by this release.
 
-The notification recipient is configured in Formspree, not in the HTML. The
-requested recipient is `rita@birdsborocemetery.com`, replacing
-`ajgiannone@gmail.com`. A source deployment alone does **not** change delivery.
+On December 2, 2026, Formspree showed `rita@birdsborocemetery.com` as verified.
+The enabled Email actions for both forms were saved with Rita as the recipient,
+replacing `ajgiannone@gmail.com`. The legacy route was also updated so older or
+cached website copies that submit resource requests notify Rita.
 
-Rita's address was checked again on December 2, 2026 and was still **Pending**.
-After she verifies it, update the Email action in the contact form's Workflow.
-Also update the historical resource form if older website copies may still use
-it. Check for additional routing rules so the old recipient is not kept by
-another action. Keep the existing form endpoints and submission history.
+The active contact form was reopened to confirm the setting persisted: one Email
+action targeted Rita and none targeted the former address. No additional routing
+rules were shown for either form. No real test submission was sent, and receipt
+in Rita's mailbox was not tested.
+
+Notification routing is configured in Formspree, not in the HTML; changing it
+does not require a website deployment. Keep the existing endpoints and submission
+history when making future routing changes.
 
 Provider instructions:
 https://help.formspree.io/articles/form-and-project-settings/changing-a-form-email-address/

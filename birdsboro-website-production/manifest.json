@@ -6,7 +6,7 @@
   "display": "standalone",
   "background_color": "#FDFCF9",
   "theme_color": "#4A5D3C",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "icons": [
     {
       "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%234A5D3C' width='40' height='40' rx='8'/%3E%3Cpath d='M20 8C14 8 10 12 10 18C10 24 14 28 20 32C20 32 12 26 12 18C12 13 16 10 20 10C28 10 28 18 28 22C28 26 24 28 20 28L30 18C30 12 26 8 20 8Z' fill='%23FDFCF9'/%3E%3C/svg%3E",
@@ -15,8 +15,10 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["business", "lifestyle"],
+  "categories": [
+    "business",
+    "lifestyle"
+  ],
   "lang": "en-US",
   "dir": "ltr"
 }
-

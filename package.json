@@ -4,7 +4,8 @@
   "private": true,
   "description": "Static Birdsboro Cemetery website and offline regression checks",
   "scripts": {
-    "test": "node --test tests/*.test.cjs"
+    "test": "node --test tests/*.test.cjs",
+    "prepare:assets": "node scripts/version-assets.cjs"
   },
   "engines": {
     "node": ">=22"

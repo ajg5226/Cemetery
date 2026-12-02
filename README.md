@@ -22,7 +22,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory birdsboro-website-produ
 ```
 
 Open http://127.0.0.1:8765/. Tests mock form requests and do not send email.
-GitHub Actions runs the same checks. Run them locally before a manual Netlify upload; the Netlify build configuration also runs them if continuous deployment is enabled later.
+Run the checks before pushing. GitHub Actions runs them on pushes and pull
+requests, and Netlify runs them again before publishing a deployment from `main`.
 
 ## Guides and assets
 
@@ -72,21 +73,46 @@ The existing Netlify project is `birdsboro-cemetery`, owned by team `18N`.
 Project ID: `e610b760-b53f-4b81-a0b4-159ba211e6eb`.
 Dashboard: https://app.netlify.com/projects/birdsboro-cemetery/
 
-As verified on December 2, 2026, this project uses manual Netlify Drop deployments.
-GitHub is the source repository; merging a change does not automatically publish
-it. The GitHub connection was inspected but requires a separately authorized
-GitHub browser sign-in. Keep the repository and published files synchronized
-until continuous deployment is connected to `ajg5226/Cemetery`, branch `main`.
+The existing project was connected to `ajg5226/Cemetery` on December 2, 2026.
+Pushes and merges to the production branch, `main`, now trigger automatic Netlify
+builds. Netlify installs the npm dependencies and runs `npm test` before
+publishing; a failing test prevents that deployment from publishing.
 
-Run `npm run prepare:assets` and `npm test`, then upload the contents of `birdsboro-website-production/` as a
-ZIP through the existing project's deploy dropzone. `index.html` must be at the
-ZIP root. Include `_headers`, all HTML/CSS, manifest, sitemap, robots.txt, images,
-fonts and their license files, and both stable and versioned PDFs. Exclude
-developer documentation, tests, Git metadata, and `node_modules`. Confirm the
-published files match the release, the custom 404 returns HTTP 404, and hashed
-assets have immutable caching while stable URLs revalidate.
+Deployment settings (the build command, publish directory, and Node version are
+defined in the checked-in `netlify.toml`):
 
-For an authenticated CLI, the equivalent command is:
+| Setting | Value |
+| --- | --- |
+| Base / package directory | Repository root; leave the Netlify fields blank |
+| Build command | `npm test` |
+| Publish directory | `birdsboro-website-production` |
+| Node.js version | `22` |
+
+Keep development dependencies available during installation because the tests
+use `jsdom`. Generated guides, fonts, and versioned assets are committed; Netlify
+does not regenerate the PDFs. After changing source assets, regenerate and
+version them locally, run the checks, and commit the resulting production files.
+
+Connection check: the first connected build published commit `99f7968` on
+December 2, 2026 at 3:54 PM Eastern. Its log confirmed all 15 QA checks passed,
+the root `netlify.toml` was used, and all nine header rules were deployed.
+[Initial Git deployment](https://app.netlify.com/projects/birdsboro-cemetery/deploys/6b108591314142e807632735).
+For later pushes, confirm the corresponding Netlify build passes and publishes
+the expected commit; see [the QA record](docs/qa-2026-12-02.md).
+
+After a successful deployment, confirm the published files match the commit,
+the custom 404 returns HTTP 404, and hashed assets have immutable caching while
+stable URLs revalidate.
+
+### Manual recovery
+
+If a manual deployment is needed, first run `npm run prepare:assets` and
+`npm test`. Upload only the contents of `birdsboro-website-production/` through
+the existing project's deploy dropzone, with `index.html` at the ZIP root.
+Include all production files, including `_headers`, fonts and licenses, and
+both stable and versioned PDFs. Exclude developer files and `node_modules`.
+
+For an authenticated CLI, create a draft with:
 
 ```sh
 npx netlify-cli deploy --site e610b760-b53f-4b81-a0b4-159ba211e6eb
